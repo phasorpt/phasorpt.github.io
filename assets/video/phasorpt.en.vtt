@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00.400 --> 00:03.945
+PhasorPT is a point transformer without convolutions.
+
+00:05.033 --> 00:09.449
+Point Transformer V3 is a strong backbone for 3D point clouds.
+
+00:09.849 --> 00:11.002
+But it is a hybrid.
+
+00:11.002 --> 00:16.100
+In front of every attention block, a sparse convolution supplies the local geometry.
+
+00:17.199 --> 00:19.304
+Sparse convolutions add complexity.
+
+00:19.304 --> 00:22.490
+They need custom kernels and special data structures.
+
+00:22.890 --> 00:25.493
+And they tie the network to a fixed voxel grid.
+
+00:26.600 --> 00:30.461
+But without them, a point transformer struggles with the local geometry.
+
+00:32.600 --> 00:36.350
+Rotary embeddings bring the positions back into the attention scores.
+
+00:36.750 --> 00:39.450
+A head can now focus on a relative offset.
+
+00:39.450 --> 00:41.571
+But the values carry no position.
+
+00:42.666 --> 00:45.216
+Here, a head focuses on an occupied offset.
+
+00:45.616 --> 00:47.206
+But 3D data is sparse.
+
+00:47.206 --> 00:52.122
+If the offset is empty, softmax gathers values from other locations.
+
+00:52.522 --> 00:58.197
+The output changes, but the model has to work out why: different content, or an empty offset?
+
+00:59.299 --> 01:03.008
+Phasor attention also rotates the values by their position.
+
+01:03.008 --> 01:05.711
+Each channel pair learns its own frequency.
+
+01:06.111 --> 01:10.037
+This still mixes content and geometry, but the model can separate them.
+
+01:10.437 --> 01:13.743
+With constant values, a pair shows where the attention landed.
+
+01:14.143 --> 01:16.959
+With zero frequency, it carries only content.
+
+01:18.066 --> 01:22.013
+All this happens outside the attention, so no custom kernel is needed.
+
+01:23.099 --> 01:26.318
+Without convolutions, we are also free from the fixed grid.
+
+01:26.718 --> 01:29.300
+Tokens can sit at the true center of their points.
+
+01:32.099 --> 01:35.363
+But a voxel embedding only sees which slots are occupied.
+
+01:35.763 --> 01:41.251
+Phasor pooling samples learned waves at the exact position of every point, and averages them.
+
+01:41.651 --> 01:44.202
+When the points move, the phasor token follows.
+
+01:46.399 --> 01:52.811
+PhasorPT combines both, with fine blocks for the local geometry, and a coarse branch for the context.
+
+01:53.899 --> 01:58.469
+PhasorPT is competitive with backbones that use sparse convolutions.
+
+01:58.869 --> 02:03.136
+A convolutional teacher during training, as in Volt, improves it further.
+
+02:04.933 --> 02:08.547
+From coordinates alone, the two operators add almost two points.
+
+02:08.947 --> 02:12.168
+This comes close to the baseline trained with color and normals.
+
+02:14.433 --> 02:17.626
+For more information, see the paper and the project page.

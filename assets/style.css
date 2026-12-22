@@ -75,6 +75,9 @@ section.block { padding: clamp(52px, 7vw, 84px) 0 0; scroll-margin-top: 40px; }
 .problem .fix { color: var(--muted); }
 .problem .fix b { color: var(--amber); font-weight: 600; }
 
+/* ---------- video ---------- */
+.film { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #fff; }
+
 /* ---------- figures ---------- */
 .paperfig { padding: 18px 22px; }
 .paperfig svg { width: 100%; height: auto; }
